@@ -1,3 +1,7 @@
+/* Self-hosted fonts (no requests to Google). Files live in /fonts. */
+@font-face{font-family:"Bricolage Grotesque";src:url("../fonts/BricolageGrotesque-Bold.woff") format("woff");font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:local("Source Sans 3"),local("SourceSans3-Regular"),url("../fonts/SourceSans3-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:local("Source Sans 3 SemiBold"),local("SourceSans3-SemiBold"),url("../fonts/SourceSans3-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 :root{--bg:#F5F9F7;--surface:#fff;--ink:#0E2A2B;--muted:#4A6362;--green:#0B7A5E;--on-green:#fff;--gold:#F2B53A;--line:#D3E1DC;--tint:#E3F0EB;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1B1C;--surface:#132728;--ink:#EAF4F1;--muted:#A6BDB9;--green:#3FC59C;--on-green:#06241B;--line:#264240;--tint:#16302E}}
