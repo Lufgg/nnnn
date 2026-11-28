@@ -107,7 +107,7 @@ footer .small{max-width:none;margin-top:32px;padding-top:20px;border-top:1px sol
 .steps p{text-align:left;hyphens:none;-webkit-hyphens:none}
 .steps h3{font-size:1.15rem}
 @media(min-width:1000px){
-.steps{grid-template-columns:repeat(6,1fr);gap:0 10px}
+.steps{grid-template-columns:repeat(4,1fr);gap:0 16px}
 .steps li{padding:62px 12px 18px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
 .steps h3{font-size:1.05rem;margin-bottom:.4em}
 .steps .ico{margin:6px 0 12px}
