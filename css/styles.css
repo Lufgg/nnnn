@@ -201,7 +201,7 @@ footer .small{max-width:none;margin-top:32px;padding-top:20px;border-top:1px sol
 .card.wide{margin-top:16px}
 .card.wide h3{display:flex;align-items:center;gap:10px}
 .card.wide .ico{width:28px;height:28px;margin:0}
-.cta-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-top:20px;padding:16px 22px;border-radius:12px;background:var(--green);color:var(--on-green);text-decoration:none;text-align:center;font-weight:600;font-size:1.1rem}
-.cta-big small{font-size:.9rem;font-weight:400;opacity:.92}
-@media(min-width:700px){.cta-big{max-width:560px}}
+.cta-big{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:100%;margin-top:18px;padding:10px 24px;border-radius:12px;background:var(--green);color:var(--on-green);text-decoration:none;text-align:center;font-weight:600;font-size:1rem;line-height:1.3}
+.cta-big small{font-size:.85rem;font-weight:400;opacity:.92}
+
 
