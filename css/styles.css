@@ -168,7 +168,7 @@ footer .small{max-width:none;margin-top:32px;padding-top:20px;border-top:1px sol
 .hero-bg{padding:44px 0 60px;color:#fff;background:
  linear-gradient(90deg,rgba(7,30,28,.62) 0%,rgba(7,30,28,.15) 68%),
  linear-gradient(180deg,rgba(7,30,28,.05) 0%,rgba(7,30,28,.28) 100%),
- url("../images/hero.jpg") center 28%/cover no-repeat,
+ url("../images/fixaplex\ home\ service\ hero\ dublin\ ireland.jpeg") 27% 45%/cover no-repeat,
  linear-gradient(135deg,#0B4F3F 0%,#0C1B1C 100%)}
 .hero-bg .hero{padding-top:0;padding-bottom:0}
 .hero-bg h1,.hero-bg p{color:#fff}
@@ -203,5 +203,10 @@ footer .small{max-width:none;margin-top:32px;padding-top:20px;border-top:1px sol
 .card.wide .ico{width:28px;height:28px;margin:0}
 .cta-big{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-width:100%;margin-top:18px;padding:10px 24px;border-radius:12px;background:var(--green);color:var(--on-green);text-decoration:none;text-align:center;font-weight:600;font-size:1rem;line-height:1.3}
 .cta-big small{font-size:.85rem;font-weight:400;opacity:.92}
+@media(max-width:899px){
+.hero-bg{padding:0 0 44px;background:linear-gradient(135deg,#0B4F3F 0%,#0C1B1C 100%)}
+.hero-bg::before{content:"";display:block;width:100%;aspect-ratio:1407/768;margin-bottom:28px;background:url("../images/fixaplex\ home\ service\ hero\ dublin\ ireland.jpeg") center/cover no-repeat}
+}
+
 
 
