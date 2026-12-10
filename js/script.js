@@ -7,6 +7,27 @@ var SOCIAL = { facebook: "https://www.facebook.com/share/1FFH2k5hmc/?mibextid=ww
 (function(){
  var ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1), isAndroid = /Android/.test(ua);
  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+ /* Scroll animations: fade elements in as they scroll into view. */
+ (function(){
+  var groups=["main > section:not(.hero-bg) > .wrap > *","footer .wrap > *"];
+  var nodes=[];groups.forEach(function(sel){$$(sel).forEach(function(n){nodes.push(n);});});
+  /* grids, step lists, area chips and store badges animate card by card */
+  $$(".grid > .card, .steps > li, .chips > li, .stores > a, .cols > div").forEach(function(n,i,arr){
+   var idx=Array.prototype.indexOf.call(n.parentNode.children,n);n.style.setProperty("--d",Math.min(idx*90,360)+"ms");nodes.push(n);
+  });
+  /* skip the containers whose children animate individually */
+  nodes=nodes.filter(function(n){return !(n.matches&&n.matches(".grid,.steps,.chips,.stores,.cols"));});
+  var uniq=[];nodes.forEach(function(n){if(uniq.indexOf(n)<0)uniq.push(n);});
+  if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){return;}
+  uniq.forEach(function(n){n.classList.add("reveal");});
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(e){
+    /* reveal when on screen, or already scrolled past (e.g. after jumping to an anchor lower down) */
+    if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add("is-visible");io.unobserve(e.target);}
+   });
+  },{threshold:0.12,rootMargin:"0px 0px -6% 0px"});
+  uniq.forEach(function(n){io.observe(n);});
+ })();
  /* Mobile menu  */
  var nav=document.getElementById("nav"),btn=document.getElementById("menu");
  if(nav&&btn){
@@ -45,3 +66,25 @@ var SOCIAL = { facebook: "https://www.facebook.com/share/1FFH2k5hmc/?mibextid=ww
    .catch(function(){msg.textContent="Something went wrong. Please try again or email us.";});
  });
 })();
+
+(function(){
+ if(!("IntersectionObserver" in window))return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var sel="main section .wrap > *:not(.grid):not(.steps):not(.chips), .grid > .card, .steps > li, .chips > li, footer .cols > div";
+ var items=[].slice.call(document.querySelectorAll(sel));
+ var vh=window.innerHeight||document.documentElement.clientHeight;
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   if(en.isIntersecting){en.target.classList.add("is-visible");io.unobserve(en.target);}
+  });
+ },{threshold:0,rootMargin:"0px 0px -8% 0px"});
+ items.forEach(function(el){
+  if(el.getBoundingClientRect().top<vh*0.92)return; /* already on screen at load: leave as is */
+  var sib=el.parentElement?[].slice.call(el.parentElement.children).indexOf(el):0;
+  var grouped=el.matches(".grid > .card, .steps > li, .chips > li, footer .cols > div");
+  if(grouped)el.style.transitionDelay=Math.min(sib*90,360)+"ms";
+  el.classList.add("reveal");
+  io.observe(el);
+ });
+})();
+
